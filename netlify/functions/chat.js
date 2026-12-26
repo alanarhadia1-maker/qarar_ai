@@ -6,8 +6,11 @@ exports.handler = async function (event) {
 
   try {
     const { prompt } = JSON.parse(event.body || "{}");
-    if (!prompt) {
+    if (typeof prompt !== "string" || !prompt.trim()) {
       return { statusCode: 400, body: JSON.stringify({ error: "Missing prompt" }) };
+    }
+    if (prompt.length > 4000) {
+      return { statusCode: 413, body: JSON.stringify({ error: "Prompt too long" }) };
     }
 
     const apiKey = process.env.GEMINI_API_KEY;

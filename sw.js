@@ -1,10 +1,10 @@
-const CACHE_NAME = 'qarar-ai-v2';
+const CACHE_NAME = 'qarar-ai-v3';
 const ASSETS = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/icon-192.png',
-  '/icon-512.png'
+  './',
+  './index.html',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (e) => {
@@ -28,13 +28,14 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET') return;
   // تخطي الطلبات التي لا تبدأ بـ http/https (مثل chrome-extension)
   if (!e.request.url.startsWith('http')) return;
 
   e.respondWith(
     caches.match(e.request).then((res) => {
       if (res) return res;
-      return fetch(e.request).catch(() => caches.match('/index.html'));
+      return fetch(e.request).catch(() => caches.match('./index.html'));
     })
   );
 });
